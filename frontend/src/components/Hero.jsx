@@ -6,10 +6,27 @@ import { statsApi } from '../services/api';
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [stats, setStats] = useState({
+    happy_clients: 500,
+    projects_completed: 50000,
+    client_satisfaction: 99,
+    support_availability: "24/7"
+  });
 
   useEffect(() => {
     setIsVisible(true);
+    fetchStats();
   }, []);
+
+  const fetchStats = async () => {
+    try {
+      const response = await statsApi.getSiteStats();
+      setStats(response.stats);
+    } catch (error) {
+      console.error('Failed to fetch stats:', error);
+      // Keep default stats on error
+    }
+  };
 
   const handleVideoTour = () => {
     // Mock video tour functionality
