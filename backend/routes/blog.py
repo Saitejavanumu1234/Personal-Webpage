@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Depends, Query
 from motor.motor_asyncio import AsyncIOMotorDatabase
-from ..models.blog import BlogPost, BlogPostsResponse, BlogAuthor
-from ..database import get_database
+from models.blog import BlogPost, BlogPostsResponse, BlogAuthor
+from database import get_database
 from datetime import datetime
 import logging
 
