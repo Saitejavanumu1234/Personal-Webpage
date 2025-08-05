@@ -33,16 +33,41 @@ const Newsletter = () => {
 
     setIsLoading(true);
     
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
-      setIsSubscribed(true);
-      setEmail('');
-      toast({
-        title: "Success!",
-        description: "You've been subscribed to our newsletter",
+    // Real API call
+    try {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/newsletter/subscribe`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
       });
-    }, 1500);
+
+      const data = await response.json();
+      
+      if (response.ok && data.success) {
+        setIsSubscribed(true);
+        setEmail('');
+        toast({
+          title: "Success!",
+          description: data.message,
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: data.message || "Failed to subscribe. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Network error. Please check your connection and try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
