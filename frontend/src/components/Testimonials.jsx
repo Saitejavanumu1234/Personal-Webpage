@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Quote, Star, Loader } from 'lucide-react';
 import { Button } from './ui/button';
-import { testimonialsData } from '../data/mockData';
+import { testimonialsApi } from '../services/api';
 
 const TestimonialCard = ({ testimonial, isActive }) => {
   return (
@@ -24,7 +24,10 @@ const TestimonialCard = ({ testimonial, isActive }) => {
         {/* Rating */}
         <div className="flex items-center mb-6">
           {[...Array(5)].map((_, i) => (
-            <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+            <Star 
+              key={i} 
+              className={`w-5 h-5 ${i < testimonial.rating ? 'text-yellow-400 fill-current' : 'text-gray-300'}`} 
+            />
           ))}
         </div>
 
@@ -52,6 +55,10 @@ const TestimonialCard = ({ testimonial, isActive }) => {
 const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
+  const [testimonials, setTestimonials] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [stats, setStats] = useState({});
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -75,28 +82,88 @@ const Testimonials = () => {
     };
   }, []);
 
+  useEffect(() => {
+    fetchTestimonials();
+    fetchStats();
+  }, []);
+
+  const fetchTestimonials = async () => {
+    try {
+      setLoading(true);
+      const response = await testimonialsApi.getTestimonials({ featured_only: true });
+      setTestimonials(response.testimonials);
+      setError(null);
+    } catch (err) {
+      console.error('Failed to fetch testimonials:', err);
+      setError('Failed to load testimonials');
+      // Use fallback data
+      setTestimonials([
+        {
+          id: '1',
+          text: 'Smooth has completely transformed our marketing strategy. The templates are beautiful and effective.',
+          author: 'Sarah Johnson',
+          company: 'TechStart Inc.',
+          avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b526?w=100&h=100&fit=crop&crop=face',
+          rating: 5
+        }
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchStats = async () => {
+    try {
+      const response = await testimonialsApi.getStats();
+      setStats(response);
+    } catch (err) {
+      console.error('Failed to fetch stats:', err);
+      setStats({
+        average_rating: 4.9,
+        total_testimonials: 100
+      });
+    }
+  };
+
   // Auto-advance testimonials
   useEffect(() => {
-    if (isVisible) {
+    if (isVisible && testimonials.length > 0) {
       const timer = setInterval(() => {
-        setCurrentIndex((prev) => (prev + 1) % testimonialsData.length);
+        setCurrentIndex((prev) => (prev + 1) % testimonials.length);
       }, 5000);
 
       return () => clearInterval(timer);
     }
-  }, [isVisible]);
+  }, [isVisible, testimonials.length]);
 
   const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonialsData.length);
+    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
   };
 
   const prevTestimonial = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonialsData.length) % testimonialsData.length);
+    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
   };
 
   const goToTestimonial = (index) => {
     setCurrentIndex(index);
   };
+
+  if (loading) {
+    return (
+      <section id="testimonials" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-blue-900/20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <Loader className="w-8 h-8 animate-spin mx-auto text-blue-600" />
+            <p className="mt-4 text-gray-600 dark:text-gray-400">Loading testimonials...</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (testimonials.length === 0) {
+    return null;
+  }
 
   return (
     <section id="testimonials" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-blue-900/20">
@@ -117,7 +184,7 @@ const Testimonials = () => {
           <div className={`relative h-96 transform transition-all duration-1000 ${
             isVisible ? 'translate-x-0 opacity-100' : '-translate-x-10 opacity-0'
           }`}>
-            {testimonialsData.map((testimonial, index) => (
+            {testimonials.map((testimonial, index) => (
               <TestimonialCard
                 key={testimonial.id}
                 testimonial={testimonial}
@@ -138,7 +205,7 @@ const Testimonials = () => {
 
               {/* Dots Indicator */}
               <div className="flex space-x-2">
-                {testimonialsData.map((_, index) => (
+                {testimonials.map((_, index) => (
                   <button
                     key={index}
                     onClick={() => goToTestimonial(index)}
@@ -180,7 +247,7 @@ const Testimonials = () => {
             <div className="grid grid-cols-2 gap-8">
               <div className="text-center p-6 bg-white/50 dark:bg-gray-800/50 rounded-2xl backdrop-blur-sm">
                 <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">
-                  4.9/5
+                  {stats.average_rating || '4.9'}/5
                 </div>
                 <div className="text-sm text-gray-600 dark:text-gray-400">
                   Average Rating
@@ -188,7 +255,7 @@ const Testimonials = () => {
               </div>
               <div className="text-center p-6 bg-white/50 dark:bg-gray-800/50 rounded-2xl backdrop-blur-sm">
                 <div className="text-3xl font-bold text-purple-600 dark:text-purple-400 mb-2">
-                  2000+
+                  {stats.total_testimonials || '2000'}+
                 </div>
                 <div className="text-sm text-gray-600 dark:text-gray-400">
                   Happy Customers
