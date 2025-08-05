@@ -77,7 +77,7 @@ const Navigation = ({ darkMode, toggleDarkMode }) => {
               {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
             <Button 
-              onClick={() => scrollToSection('#contact')}
+              onClick={() => setIsContactModalOpen(true)}
               className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full transition-colors duration-200"
             >
               Try free
