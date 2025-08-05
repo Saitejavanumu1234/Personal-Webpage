@@ -127,6 +127,12 @@ const Navigation = ({ darkMode, toggleDarkMode }) => {
           </div>
         </div>
       )}
+      
+      {/* Contact Modal */}
+      <ContactModal 
+        isOpen={isContactModalOpen} 
+        onClose={() => setIsContactModalOpen(false)} 
+      />
     </nav>
   );
 };
