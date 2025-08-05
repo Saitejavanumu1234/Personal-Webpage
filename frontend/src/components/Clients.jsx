@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { clientLogos } from '../data/mockData';
+import { clientsApi } from '../services/api';
+import { Loader } from 'lucide-react';
 
 const ClientLogo = ({ client, index }) => {
   const [isVisible, setIsVisible] = useState(false);
