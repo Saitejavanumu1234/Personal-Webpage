@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Depends
 from motor.motor_asyncio import AsyncIOMotorDatabase
-from ..models.testimonial import Testimonial, TestimonialsResponse
-from ..database import get_database
+from models.testimonial import Testimonial, TestimonialsResponse
+from database import get_database
 from datetime import datetime
 import logging
 
