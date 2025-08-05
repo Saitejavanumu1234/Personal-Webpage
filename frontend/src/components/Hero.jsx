@@ -89,19 +89,19 @@ const Hero = () => {
             {/* Stats */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 mt-16 pt-8 border-t border-gray-200 dark:border-gray-700">
               <div className="text-center">
-                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">500+</div>
+                <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{stats.happy_clients}+</div>
                 <div className="text-sm text-gray-600 dark:text-gray-400">Happy Clients</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">50k+</div>
+                <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">{Math.floor(stats.projects_completed / 1000)}k+</div>
                 <div className="text-sm text-gray-600 dark:text-gray-400">Projects</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600 dark:text-green-400">99%</div>
+                <div className="text-2xl font-bold text-green-600 dark:text-green-400">{stats.client_satisfaction}%</div>
                 <div className="text-sm text-gray-600 dark:text-gray-400">Satisfaction</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">24/7</div>
+                <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">{stats.support_availability}</div>
                 <div className="text-sm text-gray-600 dark:text-gray-400">Support</div>
               </div>
             </div>
