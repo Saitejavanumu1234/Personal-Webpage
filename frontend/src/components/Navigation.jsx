@@ -119,7 +119,7 @@ const Navigation = ({ darkMode, toggleDarkMode }) => {
               </button>
             ))}
             <Button 
-              onClick={() => scrollToSection('#contact')}
+              onClick={() => setIsContactModalOpen(true)}
               className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-full transition-colors duration-200"
             >
               Try free
