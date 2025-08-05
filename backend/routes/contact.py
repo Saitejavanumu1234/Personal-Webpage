@@ -53,7 +53,7 @@ async def get_contact_messages(
         if status:
             filter_query["status"] = status
             
-        messages = await db.contact_messages.find(filter_query)\
+        messages = await db.contact_messages.find(filter_query, {"_id": 0})\
             .sort("created_at", -1)\
             .limit(limit)\
             .skip(skip)\
