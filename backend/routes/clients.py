@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Depends
 from motor.motor_asyncio import AsyncIOMotorDatabase
-from ..models.client import Client, ClientsResponse
-from ..database import get_database
+from models.client import Client, ClientsResponse
+from database import get_database
 import logging
 
 router = APIRouter(prefix="/clients", tags=["clients"])
