@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Play, Download, ArrowRight } from 'lucide-react';
 import { Button } from './ui/button';
 import { heroData } from '../data/mockData';
+import { statsApi } from '../services/api';
 
 const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
