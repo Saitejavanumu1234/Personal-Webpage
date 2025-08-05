@@ -6,6 +6,7 @@ import ContactModal from './ContactModal';
 const Navigation = ({ darkMode, toggleDarkMode }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   const navItems = [
     { name: 'Home', href: '#home' },
