@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Depends
 from motor.motor_asyncio import AsyncIOMotorDatabase
-from ..models.newsletter import NewsletterSubscriber, NewsletterSubscribeRequest, NewsletterSubscribeResponse
-from ..database import get_database
+from models.newsletter import NewsletterSubscriber, NewsletterSubscribeRequest, NewsletterSubscribeResponse
+from database import get_database
 import logging
 
 router = APIRouter(prefix="/newsletter", tags=["newsletter"])
